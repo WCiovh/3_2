@@ -1,29 +1,28 @@
-(function () {
-  const example = document.getElementById('example')
-  const cw1 = document.getElementById('cw1')
-  const cw2 = document.getElementById('cw2')
-  const cw3 = document.getElementById('cw3')
-  const answer = document.getElementById('answer')
+const API_TOKEN = "rPeCDoZZIjzTvQOyIhTTShUAAewnYcDB";
+const BASE_URL = "https://corsproxy.io/?https://www.ncei.noaa.gov/cdo-web/api/v2/stations?limit=50";
 
-  example.addEventListener("click", function () {
-    fetch('https://jsonplaceholder.typicode.com/posts')
-      .then(response => response.json())
-      .then(array => {
-        console.log(array)
-        answer.innerHTML = JSON.stringify(array);
-      })
+function loadStations() {
+  fetch(BASE_URL, {
+    headers: { token: API_TOKEN }
   })
+  .then(response => response.json())
+  .then(data => {
+    console.log(data);
+    const stations = data.results || [];
+    const tbody = document.querySelector("#stationsTable tbody");
+    tbody.innerHTML = "";
 
-  cw1.addEventListener("click", function () {
-    //TODO
-  })
+    stations.forEach(station => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${station.id}</td>
+        <td>${station.name}</td>
+        <td>${station.latitude}</td>
+        <td>${station.longitude}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  });
+}
 
-  cw2.addEventListener("click", function () {
-    //TODO
-  })
-
-  cw3.addEventListener("click", function () {
-    //TODO
-  })
-
-})();
+loadStations();

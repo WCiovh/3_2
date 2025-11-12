@@ -2,6 +2,63 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
+  <title>NOAA Data Query</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>NOAA – Pobieranie danych klimatycznych</h1>
+
+  <form id="queryForm" class="search-panel">
+    <div class="search-grid">
+      <label class="field">
+        <span class="label">Dataset ID</span>
+        <input type="text" id="datasetid" value="GSOM" placeholder="np. GHCND, GSOM">
+      </label>
+
+      <label class="field">
+        <span class="label">Location ID</span>
+        <input type="text" id="locationid" value="ZIP:28801" placeholder="np. ZIP:28801, FIPS:37">
+      </label>
+
+      <label class="field">
+        <span class="label">Start date</span>
+        <input type="date" id="startdate" value="2010-05-01">
+      </label>
+
+      <label class="field">
+        <span class="label">End date</span>
+        <input type="date" id="enddate" value="2010-05-01">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Pobierz dane</button>
+    </div>
+  </form>
+
+
+  <h2>Wyniki</h2>
+  <table id="dataTable">
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Typ</th>
+        <th>Wartość</th>
+        <th>Stacja</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<!--
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
   <title>NOAA Datasets</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -21,6 +78,7 @@
   <script src="script.js"></script>
 </body>
 </html>
+-->
 
 <!--
 <!DOCTYPE html>
